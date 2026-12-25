@@ -1,62 +1,25 @@
 ---
-layout: compress
-# Default layout
+# This site moved to mayankaggarwal.com. Every page sends visitors and search
+# engines to its new address. GitHub Pages cannot send a 301, and Google treats an
+# instant meta refresh as a permanent redirect. The old theme is in the git history.
 ---
-
+{%- assign new_url = "https://mayankaggarwal.com" -%}
+{%- if page.collection == "posts" -%}
+  {%- assign new_url = new_url | append: "/post/" | append: page.slug -%}
+{%- elsif page.url == "/cv/" or page.url == "/timeline/" -%}
+  {%- assign path = page.url | split: "/" | join: "/" -%}
+  {%- assign new_url = new_url | append: path -%}
+{%- endif -%}
 <!DOCTYPE html>
-
-{% include lang.html %}
-
-{% include assets-origin.html %}
-
-{% capture prefer_mode %}
-  {% if site.theme_mode %}
-    data-mode="{{ site.theme_mode }}"
-  {% endif %}
-{% endcapture %}
-
-<html lang="{{ site.lang }}"{{ prefer_mode }}>
-
-  {% include head.html %}
-
-  {% unless site.theme_mode %}
-    {% include mode-toggle.html %}
-  {% endunless %}
-
-  <body data-spy="scroll" data-target="#toc" data-topbar-visible="true">
-
-    {% include sidebar.html %}
-
-    {% include topbar.html %}
-
-    <div id="main-wrapper">
-      <div id="main">
-        {% include announcement.html %}
-
-        {{ content }}
-
-        {% include footer.html %}
-
-      </div>
-
-      {% include search-results.html %}
-
-    </div> <!-- #main-wrapper -->
-
-    {% if page.mermaid %}
-      {% include mermaid.html %}
-    {% endif %}
-
-    <div id="mask"></div>
-
-    <a id="back-to-top" href="#" aria-label="back-to-top" class="btn btn-lg btn-box-shadow" role="button">
-      <i class="fas fa-angle-up"></i>
-    </a>
-
-    {% include search-loader.html %}
-
-    {% include js-selector.html %}
-
-  </body>
-
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="0; url={{ new_url }}">
+  <link rel="canonical" href="{{ new_url }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mayank Aggarwal</title>
+</head>
+<body>
+  <p>This page moved to <a href="{{ new_url }}">{{ new_url }}</a>.</p>
+</body>
 </html>
